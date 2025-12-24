@@ -1,0 +1,39 @@
+<div class="user-form">
+  <h3>{{ formTitle }}</h3>
+
+  <form (ngSubmit)="onSubmit()">
+    <!-- Hidden ID field -->
+    <input type="hidden" [(ngModel)]="currentUser.id" name="id">
+
+    <!-- Name Field -->
+    <div class="form-group">
+      <label for="name">Name:</label>
+      <input type="text" id="name" [(ngModel)]="currentUser.name" name="name" placeholder="Enter full name" required>
+    </div>
+
+    <!-- Email Field -->
+    <div class="form-group">
+      <label for="email">Email:</label>
+      <input type="email" id="email" [(ngModel)]="currentUser.email" name="email" placeholder="Enter email address"
+        required>
+    </div>
+
+    <!-- Password Field -->
+    <div class="form-group">
+      <label for="password">Password:</label>
+      <input type="password" id="password" [(ngModel)]="currentUser.password" name="password"
+        [placeholder]="isEditMode ? 'Leave empty to keep current password' : 'Enter password'">
+      <small *ngIf="isEditMode">Leave empty to keep current password</small>
+    </div>
+
+    <!-- Buttons -->
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">
+        {{ isEditMode ? 'Save Changes' : 'Add User' }}
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="onClear()">
+        Clear
+      </button>
+    </div>
+  </form>
+</div>

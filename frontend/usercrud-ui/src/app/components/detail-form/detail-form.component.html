@@ -1,0 +1,124 @@
+<div class="user-detail-container">
+  <div class="detail-header">
+    <button class="btn-back" (click)="goBack()">← Back to Users</button>
+    <h1>User Details (TEST MODE)</h1>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">
+    Loading user details...
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+    <button class="btn-back" (click)="goBack()">Go Back</button>
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage && user" class="user-detail-card">
+
+    <!-- Basic Information (Read-Only) -->
+    <div class="detail-section">
+      <h2>Basic Information</h2>
+      <div class="detail-row">
+        <span class="detail-label">ID:</span>
+        <span class="detail-value">{{ user.id }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Name:</span>
+        <span class="detail-value">{{ user.name }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Email:</span>
+        <span class="detail-value">{{ user.email }}</span>
+      </div>
+      <p class="info-note">Note: Name and email cannot be edited here. Go back to main page to edit user information.
+      </p>
+    </div>
+
+    <!-- Editable Form -->
+
+    <div class="detail-section">
+      <h2>Location Information</h2>
+
+      <form (ngSubmit)="onSubmit()">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone:</label>
+            <input type="tel" id="phone" [(ngModel)]="user.phone" name="phone" placeholder="Enter phone number">
+          </div>
+
+          <div class="form-group">
+            <label for="address">Address:</label>
+            <input type="text" id="address" [(ngModel)]="user.address" name="address"
+              placeholder="Enter street address">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cityId">City *</label>
+            <select id="cityId" name="cityId" [(ngModel)]="user.cityId" class="form-control" required>
+              <option value="">Select a city</option>
+              <option *ngFor="let city of cities" [value]="city.id">
+                {{ city.name }}
+              </option>
+            </select>
+            <!-- Display city name if loaded from API -->
+            <small *ngIf="user.cityName && !user.cityId" class="text-muted">
+              Current: {{ user.cityName }}
+            </small>
+          </div>
+
+          <!-- In display mode (read-only), show city name instead of ID -->
+          <div *ngIf="isReadOnlyMode">
+            <p><strong>City:</strong> {{ getCityNameById(user.cityId) }}</p>
+          </div>
+
+          <div class="form-group">
+            <label for="state">State:</label>
+            <input type="text" id="state" [(ngModel)]="user.state" name="state" placeholder="Enter state">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="country">Country:</label>
+            <input type="text" id="country" [(ngModel)]="user.country" name="country" placeholder="Enter country">
+          </div>
+
+          <div class="form-group">
+            <label for="postalCode">Postal Code:</label>
+            <input type="text" id="postalCode" [(ngModel)]="user.postalCode" name="postalCode"
+              placeholder="Enter postal code">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dateOfBirth">Date of Birth:</label>
+            <input type="date" id="dateOfBirth" [(ngModel)]="user.dateOfBirth" name="dateOfBirth">
+          </div>
+
+          <div class="form-group">
+            <label for="role">Role:</label>
+            <select id="role" [(ngModel)]="user.role" name="role">
+              <option value="User">User</option>
+              <option value="Admin">Admin</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="detail-actions">
+          <button type="submit" class="btn-save" [disabled]="isSaving">
+            {{ isSaving ? 'Saving...' : (hasExistingDetails ? 'Update Details' : 'Add Details') }}
+          </button>
+          <button type="button" class="btn-back" (click)="onCancel()" [disabled]="isSaving">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</div>

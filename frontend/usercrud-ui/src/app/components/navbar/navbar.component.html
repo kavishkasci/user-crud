@@ -1,0 +1,56 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark custom-navbar">
+  <div class="container-fluid">
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav custom-navbar-nav">
+        <li class="nav-item custom-nav-item">
+          <a class="nav-link custom-nav-link" routerLink="/home" routerLinkActive="active" 
+             [routerLinkActiveOptions]="{exact: true}">Home</a>
+        </li>
+      </ul>
+      <ul class="navbar-nav custom-navbar-nav">
+        <li class="nav-item custom-nav-item">
+          <a class="nav-link custom-nav-link"
+            (click)="navigateToProfile()"
+            [class.disabled]="!hasCurrentUser"
+            style="cursor: pointer;">
+            Profile
+            <span *ngIf="!hasCurrentUser" class="badge custom-badge">Select a user first</span>
+          </a>
+        </li>
+      </ul>
+      <ul class="navbar-nav custom-navbar-nav">
+        <li class="nav-item custom-nav-item">
+          <a class="nav-link custom-nav-link" routerLink="/about" routerLinkActive="active" 
+             [routerLinkActiveOptions]="{exact: true}">About</a>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav custom-navbar-nav">
+        <li class="nav-item custom-nav-item">
+          <a class="nav-link custom-nav-link" routerLink="/email" routerLinkActive="active" 
+             [routerLinkActiveOptions]="{exact: true}">Email</a>
+        </li>
+      </ul>
+
+    </div>
+  </div>
+</nav>
+
+<!-- <div class="navbar">
+  <div class="navLogo">
+
+  </div>
+  <div class="navlinks">
+    <a class="nav-link custom-nav-link" routerLink="/" routerLinkActive="active" 
+             [routerLinkActiveOptions]="{exact: true}">Home</a>
+    <a class="nav-link custom-nav-link"
+            (click)="navigateToProfile()"
+            [class.disabled]="!hasCurrentUser"
+            style="cursor: pointer;">
+            Profile
+            <span *ngIf="!hasCurrentUser" class="badge custom-badge">Select a user first</span>
+          </a>
+  </div>
+</div> -->
+
+<!-- <router-outlet></router-outlet>  -->

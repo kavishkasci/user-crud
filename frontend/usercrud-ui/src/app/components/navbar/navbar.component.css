@@ -1,0 +1,243 @@
+/* Main navbar styling */
+.custom-navbar {
+  background-color: #000000 !important;
+  min-height: 70px;
+  padding: 0 20px;
+}
+
+/* Navbar container */
+.custom-navbar .container-fluid {
+  padding: 0 15px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Navbar navigation wrapper */
+.custom-navbar-nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  gap: 30px;
+}
+
+/* Nav item styling */
+.custom-nav-item {
+  margin: 0;
+}
+
+/* Nav link base styling */
+.custom-nav-link {
+  color: #ffffff !important;
+  font-size: 18px;
+  font-weight: 500;
+  padding: 15px 20px !important;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+}
+
+/* Active link */
+.custom-nav-link.active {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+/* Hover effect */
+.custom-nav-link:hover:not(.disabled) {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+/* Disabled state */
+.custom-nav-link.disabled {
+  opacity: 0.5;
+  cursor: not-allowed !important;
+}
+
+.custom-nav-link.disabled:hover {
+  background-color: transparent !important;
+  transform: none !important;
+}
+
+/* Badge styling */
+.custom-badge {
+  background-color: #6c757d;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  margin-left: 8px;
+  border-radius: 10px;
+  vertical-align: middle;
+}
+
+/* Mobile responsive */
+@media (max-width: 991.98px) {
+  .custom-navbar-nav {
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px 0;
+  }
+  
+  .custom-nav-item {
+    width: 100%;
+  }
+  
+  .custom-nav-link {
+    padding: 12px 15px !important;
+    width: 100%;
+    display: block;
+    text-align: center;
+  }
+  
+  .custom-navbar {
+    min-height: 60px;
+    padding: 0 15px;
+  }
+}
+
+/* For very small screens */
+@media (max-width: 576px) {
+  .custom-nav-link {
+    font-size: 16px;
+    padding: 10px 12px !important;
+  }
+  
+  .custom-badge {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+}
+
+/* Optional: Add a subtle shadow */
+.custom-navbar {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Fix for Bootstrap's default padding */
+.navbar-nav {
+  padding-left: 0;
+}
+
+/* ===== FORCE HORIZONTAL LAYOUT - OVERRIDE ANY PARENT STYLES ===== */
+
+/* Force navbar to show items horizontally no matter what */
+.navbar-collapse {
+  display: flex !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  flex-direction: row !important;
+}
+
+/* Force ALL navbar-nav to be horizontal */
+.navbar-nav {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  width: auto !important;
+}
+
+/* Force each nav-item to be inline */
+.nav-item {
+  display: inline-block !important;
+  float: none !important;
+  margin: 0 15px 0 0 !important;
+}
+
+/* Remove any Bootstrap column classes that might interfere */
+[class*="col-"] .navbar-nav,
+.row .navbar-nav {
+  display: flex !important;
+  flex-direction: row !important;
+}
+
+/* Override any flex-wrap that might break horizontal layout */
+.flex-column,
+.flex-column-reverse,
+.flex-sm-column,
+.flex-md-column,
+.flex-lg-column,
+.flex-xl-column {
+  flex-direction: row !important;
+}
+
+/* Force collapse to show content (in case it's hidden) */
+.collapse:not(.show) {
+  display: flex !important;
+}
+
+/* Important: Override any display: block or display: none */
+.navbar-nav {
+  display: flex !important;
+}
+
+/* Make sure both navbar-nav containers are side by side */
+.navbar-nav + .navbar-nav {
+  margin-left: 20px !important;
+}
+
+/* Force nav-link to stay inline */
+.nav-link {
+  display: inline-flex !important;
+  white-space: nowrap !important;
+}
+
+/* Remove any Bootstrap grid system interference */
+.container > .row > .col > .navbar-nav,
+.container-fluid > .row > .col > .navbar-nav {
+  display: flex !important;
+  flex-direction: row !important;
+}
+
+/* !important nuclear option for mobile */
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+  }
+  
+  .navbar-nav {
+    flex-direction: row !important;
+    gap: 15px !important;
+  }
+  
+  .nav-item {
+    margin: 0 10px 0 0 !important;
+    width: auto !important;
+  }
+  
+  .nav-link {
+    padding: 10px 15px !important;
+    width: auto !important;
+    display: inline-flex !important;
+    text-align: left !important;
+  }
+}
+
+/* Extreme override for all screen sizes */
+.navbar-nav,
+.navbar-nav > *,
+.navbar-nav .nav-item,
+.navbar-nav .nav-link {
+  display: inline-flex !important;
+  float: none !important;
+  position: static !important;
+}
+
+/* Reset any transform/translate that might move items */
+.navbar-nav {
+  transform: none !important;
+  translate: none !important;
+}

@@ -1,0 +1,51 @@
+<div class="user-profile-container">
+  <!-- Profile Header -->
+  <div class="profile-header">
+    <h1>User Profile</h1>
+  </div>
+
+  <!-- User Details Card -->
+  <div class="profile-card">
+    <h2>Basic Information</h2>
+    <div class="profile-row">
+      <span class="label">Name:</span>
+      <span class="value">{{ user?.name }}</span>
+    </div>
+    <div class="profile-row">
+      <span class="label">Email:</span>
+      <span class="value">{{ user?.email }}</span>
+    </div>
+    <div class="profile-row">
+      <span class="label">Role:</span>
+      <span class="value">{{ user?.role }}</span>
+    </div>
+
+    <h2>Location</h2>
+    <div class="profile-row">
+      <span class="label">Address:</span>
+      <span class="value">{{ user?.address }}</span>
+    </div>
+    <div class="profile-row">
+      <span class="label">City:</span>
+      <span class="value">{{ user?.cityName }}</span>
+    </div>
+    <div class="profile-row">
+      <span class="label">State:</span>
+      <span class="value">{{ user?.state }}</span>
+    </div>
+    <div class="profile-row">
+      <span class="label">Country:</span>
+      <span class="value">{{ user?.country }}</span>
+    </div>
+    <div class="profile-row">
+      <span class="label">Postal Code:</span>
+      <span class="value">{{ user?.postalCode }}</span>
+    </div>
+
+    <h2>Contact</h2>
+    <div class="profile-row">
+      <span class="label">Phone:</span>
+      <span class="value">{{ user?.phone }}</span>
+    </div>
+  </div>
+</div>

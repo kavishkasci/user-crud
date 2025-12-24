@@ -1,0 +1,33 @@
+<div class="home-container">
+  <header>
+    <h1>User CRUD Application</h1>
+    <p>Angular Frontend with .NET Core Backend</p>
+  </header>
+
+  <main>
+    <!-- Loading Indicator -->
+    <div *ngIf="isLoading" class="loading">
+      Loading users...
+    </div>
+
+    <!-- User Form Component -->
+    <app-user-form [user]="selectedUser" (save)="onSaveUser($event)" (clear)="onClearForm()">
+    </app-user-form>
+
+    <!-- User Table Component -->
+    <app-user-table [users]="users" (edit)="onEditUser($event)" (delete)="onDeleteUser($event)"
+      (detail)="onViewUser($event)">
+    </app-user-table>
+
+    <!-- Connection Status -->
+    <div class="connection-status">
+      <div class="status-indicator" [class.connected]="!isLoading" [class.disconnected]="isLoading"></div>
+      <span>Backend: {{ isLoading ? 'Connecting...' : 'Connected to http://localhost:5163' }}</span>
+    </div>
+  </main>
+
+  <footer>
+    <p>Total Users: {{ users.length }}</p>
+    <p class="hint">Hint: Click "Edit" to modify a user, "Delete" to remove, "Details" to add more info</p>
+  </footer>
+</div>

@@ -1,0 +1,52 @@
+<div class="login-container">
+    <div class="login-card">
+        <h2>User login</h2>
+        <p>Enter your Username and Password.</p>
+
+        <form class="login-form" (ngSubmit)="onLogin()" #loginForm="ngForm">
+            <!-- username -->
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    [(ngModel)]="credentials.username"
+                    required
+                    placeholder="Enter Username"
+                    class="form-control"
+                    [class.is-invalid]="loginForm.submitted && !credentials.username">
+                <div *ngIf="loginForm.submitted && !credentials.username" class="invalid-feedback">
+                    Username is required
+                </div>
+            </div>
+            <!-- password -->
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    [(ngModel)]="credentials.password"
+                    required
+                    placeholder="Enter password"
+                    class="form-control"
+                    [class.is-invalid]="loginForm.submitted && ! credentials.password">
+                <div *ngIf="loginForm.submitted && !credentials.password" class="invalid-feedback">
+                    Password is required
+                </div>
+            </div>
+            <!-- error message -->
+             <div *ngIf="errorMessage" class="error-message">
+                {{errorMessage}}
+             </div>
+             <!-- submit button -->
+             <button
+                type="submit"
+                class="login-btn"
+                [disabled]="isLoading">
+                {{isLoading ? 'Loggin in...' : 'Login'}}
+            </button>
+        </form>
+    </div>
+</div>
